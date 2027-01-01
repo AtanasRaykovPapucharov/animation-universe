@@ -1,0 +1,40 @@
+{
+  "name": "animation-universe",
+  "version": "1.0.0",
+  "description": "Вселената на анимацията / The Animation Universe",
+  "productName": "Вселената на анимацията",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "build:single": "SINGLE=1 quasar build",
+    "check:data": "node scripts/check-data.mjs",
+    "test:e2e": "node scripts/smoke.mjs",
+    "test:flows": "node scripts/flows.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^6.0.3",
+    "@fontsource-variable/sofia-sans": "^6.0.1",
+    "@fontsource-variable/vollkorn": "^6.0.2",
+    "@fontsource/yeseva-one": "^6.0.2",
+    "@quasar/extras": "^2.1.0",
+    "d3-geo": "^3.1.2",
+    "jspdf": "^4.2.1",
+    "pinia": "^4.1.1",
+    "quasar": "^2.37.0",
+    "topojson-client": "^3.1.0",
+    "vue": "^3.5.49",
+    "vue-i18n": "^11.7.3",
+    "vue-router": "^5.7.7",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^3.11.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

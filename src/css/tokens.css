@@ -1,0 +1,48 @@
+/* Design tokens. Night = the studio after hours. Day = the same studio on a lit light table. */
+:root {
+  --midnight: #14163a;
+  --violet: #4a2f80;
+  --ivory: #f5eddc;
+  --gold: #e6bd6a;
+  --charcoal: #26262f;
+  --coral: #f2755c;
+
+  --font-display: 'Yeseva One', 'Vollkorn Variable', Georgia, serif;
+  --font-read: 'Vollkorn Variable', Georgia, serif;
+  --font-ui: 'Sofia Sans Variable', system-ui, sans-serif;
+  --font-hand: 'Caveat Variable', 'Sofia Sans Variable', cursive;
+
+  --wrap: 1240px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --r: 6px;
+}
+body.body--dark {
+  --bg: #14163a;
+  --bg-2: #1b1d4a;
+  --panel: #20225a;
+  --panel-2: #2a2b6b;
+  --ink: #f5eddc;
+  --ink-2: #c3bfdc;
+  --line: rgba(245, 237, 220, 0.16);
+  --accent: #e6bd6a;
+  --accent-ink: #14163a;
+  --hot: #ff8a70;
+  --sheet: #f5eddc;
+  --sheet-ink: #1a1c40;
+  color-scheme: dark;
+}
+body.body--light {
+  --bg: #f5eddc;
+  --bg-2: #ebe0ca;
+  --panel: #fffaf0;
+  --panel-2: #f0e6d2;
+  --ink: #1a1c40;
+  --ink-2: #55527a;
+  --line: rgba(26, 28, 64, 0.18);
+  --accent: #4a2f80;
+  --accent-ink: #fff7e6;
+  --hot: #c4432b;
+  --sheet: #fffdf7;
+  --sheet-ink: #1a1c40;
+  color-scheme: light;
+}

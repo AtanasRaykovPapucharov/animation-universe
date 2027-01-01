@@ -1,0 +1,72 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:84px}
+body,body.body--dark,body.body--light{background:var(--bg);color:var(--ink)}
+body{color:var(--ink);font-family:var(--font-ui);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:0}
+h1{font-size:clamp(2.1rem,5.4vw,4rem)}
+h2{font-size:clamp(1.6rem,3.2vw,2.5rem)}
+h3{font-size:1.35rem;line-height:1.2}
+h4{font-size:1.1rem;line-height:1.25}
+p{margin:0 0 .9em;max-width:68ch}
+a{color:var(--accent);text-underline-offset:3px}
+button,input,textarea,select{font:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter);width:100%}
+.section{padding-block:clamp(32px,6vw,72px)}
+.muted{color:var(--ink-2)}
+.small{font-size:.9rem}
+.hand{font-family:var(--font-hand);font-size:1.45em;line-height:1.15}
+.read{font-family:var(--font-read);font-size:1.18rem;line-height:1.62}
+.grid{display:grid;gap:clamp(14px,2vw,24px);grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min,240px)),1fr))}
+.grid>*{min-width:0}
+.row-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spread{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.stack>*+*{margin-top:14px}
+.panel{background:var(--panel);border-radius:var(--r);padding:clamp(16px,2.4vw,28px)}
+.plain-list{list-style:none;margin:0;padding:0}
+
+/* Link used as a tappable block */
+.tile{display:block;color:inherit;text-decoration:none;background:none;border:0;padding:0;text-align:start;cursor:pointer;width:100%}
+.tile.panel{background:var(--panel);padding:clamp(16px,2.4vw,24px)}
+.linkish{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:start}
+
+/* Chips = references between records */
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink);background:none;text-decoration:none;font-size:.95rem;cursor:pointer;line-height:1.2}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed=true],.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* Buttons */
+.q-btn{font-size:1rem;line-height:1.3;font-weight:600;border-radius:var(--r)}
+.q-btn.q-btn--round{border-radius:50%}
+.btn-main{background:var(--accent)!important;color:var(--accent-ink)!important;padding:10px 20px;min-height:46px}
+.btn-line{border:1.5px solid currentColor;padding:9px 18px;min-height:46px;color:var(--ink)}
+.q-field--outlined .q-field__control{border-radius:var(--r);background:var(--panel)}
+.q-field__native,.q-field__input,.q-field__label{color:var(--ink)!important}
+.q-field__label{opacity:.75}
+.q-field--outlined .q-field__control:before{border-color:var(--line)!important}
+.q-field--focused .q-field__control:after{border-color:var(--accent)!important}
+.q-menu,.q-dialog__inner>.q-card{background:var(--panel)!important;color:var(--ink);border:1px solid var(--line)}
+.q-dialog__inner>.q-card{max-width:min(94vw,720px)}
+.q-tab{text-transform:none;font-size:1rem}
+.q-tab__label{font-size:1rem;font-weight:600}
+.q-tabs{border-bottom:1px solid var(--line)}
+.q-tab--active{color:var(--accent)}
+.q-tab-panels{background:transparent!important}
+.q-tab-panel{padding:24px 0 0}
+.q-linear-progress{color:var(--accent)}
+.q-checkbox,.q-toggle{color:var(--ink)}
+
+/* Fact / fiction markers used in the book and the archive */
+.fact{border:1.5px solid var(--accent);border-radius:var(--r);padding:14px 18px;font-family:var(--font-ui);font-size:1rem}
+.fact b:first-child{display:block;color:var(--accent);margin-bottom:2px}
+
+dl.facts{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:10px 20px;margin:16px 0 0}
+dl.facts dt{color:var(--ink-2)}
+dl.facts dd{margin:0}
+@media (max-width:520px){dl.facts{grid-template-columns:1fr;gap:2px}dl.facts dd{margin-bottom:10px}}
+
+/* Page transition: a film splice, only on navigation */
+.splice-enter-active{transition:opacity .22s ease}
+.splice-enter-from{opacity:0}
+.splice-leave-active{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

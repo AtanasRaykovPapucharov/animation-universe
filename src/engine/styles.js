@@ -1,0 +1,51 @@
+/** One shot, eight eras. Original stylisations of the same run, not frames from real films. */
+import { TAU, seeded } from './math'
+import { drawMig, runPose } from './mig'
+import { drawNight } from './scene'
+
+const grain = (ctx, w, h, f, n, col) => { const r = seeded('g' + (f >> 1)); ctx.fillStyle = col; for (let i = 0; i < n; i++) ctx.fillRect(r() * w, r() * h, 1.6, 1.6 + r() * 5) }
+const fig = (ctx, w, h, f, opt, k = 1) => { const u = h / 300, s = 1.35 * u, y = h * 0.84, q = runPose(f / 16); drawMig(ctx, { ...q, x: w / 2, y: y + q.y * s, s, ...k }, opt) }
+
+export const ERAS = [
+  { id: 'chalk', year: 1908, draw(ctx, w, h, f) { ctx.fillStyle = '#17181b'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = '#f4f1e6'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, h * 0.84 + Math.sin(f) * 1); ctx.lineTo(w, h * 0.845); ctx.stroke(); const g = Math.floor(f / 2) * 2; fig(ctx, w, h, g, { style: 'chalk', boil: g * 2.1 }, {}); grain(ctx, w, h, f, 40, 'rgba(255,255,255,.25)') } },
+  { id: 'hose', year: 1928, draw(ctx, w, h, f) { ctx.fillStyle = '#d8d6cf'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#b3b1aa'; for (let i = -1; i < 5; i++) { ctx.beginPath(); ctx.ellipse(i * w / 3.5 - (f * 2) % (w / 3.5) + 80, h * 0.84, w * 0.2, h * 0.3, 0, Math.PI, TAU); ctx.fill() } ctx.fillStyle = '#77756f'; ctx.fillRect(0, h * 0.84, w, h); fig(ctx, w, h, f, { style: 'hose' }, { sy: 1 + 0.07 * Math.sin(f / 8 * TAU), headSize: 1.08 }); grain(ctx, w, h, f, 60, 'rgba(0,0,0,.35)'); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.moveTo(w * (0.2 + 0.1 * Math.sin(f)), 0); ctx.lineTo(w * (0.2 + 0.1 * Math.sin(f)), h); ctx.stroke() } },
+  { id: 'cel', year: 1940, draw(ctx, w, h, f) { drawNight(ctx, w, h, (f % 192) / 192 * 0.5); fig(ctx, w, h, f, {}, {}) } },
+  { id: 'flat', year: 1955, draw(ctx, w, h, f) { ctx.fillStyle = '#efe0bd'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#2f7f86'; ctx.beginPath(); ctx.moveTo(w * 0.1, h); ctx.lineTo(w * 0.34, h * 0.12); ctx.lineTo(w * 0.46, h); ctx.fill(); ctx.fillStyle = '#f2a33a'; ctx.beginPath(); ctx.arc(w * 0.8, h * 0.28, h * 0.13, 0, TAU); ctx.fill(); ctx.strokeStyle = '#1d1d1f'; ctx.lineWidth = 2; for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.moveTo(w * (0.62 + i * 0.05), h * 0.84); ctx.lineTo(w * (0.62 + i * 0.05), h * (0.6 - (i % 3) * 0.06)); ctx.stroke() } ctx.beginPath(); ctx.moveTo(0, h * 0.84); ctx.lineTo(w, h * 0.84); ctx.stroke(); const g = Math.floor(f / 4) * 4; fig(ctx, w, h, g, { style: 'flat' }, { footL: [-10 + 8 * Math.cos(g / 16 * TAU), 0], footR: [10 - 8 * Math.cos(g / 16 * TAU), 0] }) } },
+  { id: 'cutout', year: 1975, draw(ctx, w, h, f) { ctx.fillStyle = '#5d6b70'; ctx.fillRect(0, 0, w, h); for (let i = 0; i < 5; i++) { ctx.fillStyle = `rgba(226,226,214,${0.1 + i * 0.05})`; ctx.beginPath(); ctx.ellipse(w * (0.1 + i * 0.24) + Math.sin(f / 96 * TAU + i) * 20, h * (0.5 + i * 0.07), w * 0.32, h * 0.13, 0, 0, TAU); ctx.fill() } ctx.fillStyle = '#39443f'; ctx.fillRect(0, h * 0.84, w, h); const g = Math.floor(f / 2) * 2; fig(ctx, w, h, g, { style: 'cutout' }, {}); ctx.fillStyle = 'rgba(226,226,214,.22)'; ctx.fillRect(0, h * 0.72, w, h * 0.18) } },
+  { id: 'wire', year: 1982, draw(ctx, w, h, f) { ctx.fillStyle = '#050714'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = '#3ad0c4'; ctx.lineWidth = 1; const y = h * 0.6; for (let i = 0; i <= 14; i++) { ctx.beginPath(); ctx.moveTo(w / 2 + (i - 7) * w * 0.03, y); ctx.lineTo(w / 2 + (i - 7) * w * 0.28, h); ctx.stroke() } for (let i = 0; i < 9; i++) { const t = ((i + (f % 16) / 16) / 9) ** 2; ctx.beginPath(); ctx.moveTo(0, y + t * (h - y)); ctx.lineTo(w, y + t * (h - y)); ctx.stroke() } const px = 5; const c = document.createElement('canvas'); c.width = Math.max(1, w / px); c.height = Math.max(1, h / px); const x = c.getContext('2d'); x.scale(1 / px, 1 / px); fig(x, w, h, Math.floor(f / 2) * 2, { glow: false }, {}); ctx.imageSmoothingEnabled = false; ctx.drawImage(c, 0, 0, w, h); ctx.imageSmoothingEnabled = true } },
+  { id: 'cgi', year: 1995, draw(ctx, w, h, f) { const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#6c8fd4'); g.addColorStop(0.8, '#d8e3f4'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); const q = ctx.createLinearGradient(0, h * 0.78, 0, h); q.addColorStop(0, '#a77f52'); q.addColorStop(1, '#5e4126'); ctx.fillStyle = q; ctx.fillRect(0, h * 0.78, w, h); ctx.filter = 'blur(6px)'; ctx.fillStyle = 'rgba(30,15,5,.5)'; ctx.beginPath(); ctx.ellipse(w / 2 + 20, h * 0.85, h * 0.2, h * 0.025, 0, 0, TAU); ctx.fill(); ctx.filter = 'none'; fig(ctx, w, h, f, { style: 'cgi' }, {}) } },
+  { id: 'mixed', year: 2018, draw(ctx, w, h, f) { const g = Math.floor(f / 2) * 2; ctx.fillStyle = '#f2755c'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#4a2f80'; ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(w * 0.4, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h); ctx.fill(); ctx.fillStyle = 'rgba(20,22,58,.45)'; const d = 11; for (let y = 0; y < h; y += d) for (let x = (y / d % 2) * d / 2; x < w; x += d) { const r = 4.6 * (x / w) * (y / h); if (r > 0.5) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill() } } ctx.fillStyle = '#14163a'; ctx.fillRect(0, h * 0.84, w, h); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.translate(-5, 0); fig(ctx, w, h, g, { style: 'flat', pal: { glass: '#00c8d8', body: '#00c8d8', wing: '#00c8d8', scarf: '#00c8d8', boot: '#00c8d8', metal: '#00c8d8', eye: '#00c8d8' } }, {}); ctx.restore(); fig(ctx, w, h, g, {}, {}) } }
+]
+
+/** Technique samples for the encyclopedia and the image quizzes (built from the same rig). */
+export const SAMPLES = {
+  drawn: (ctx, w, h, f) => { ctx.fillStyle = '#f5eddc'; ctx.fillRect(0, 0, w, h); const g = Math.floor(f / 2) * 2; for (const d of [-4, 4]) fig(ctx, w, h, g + d, { style: 'ghost', ink: d < 0 ? '#f2755c' : '#5a73c9', alpha: 0.6 }, {}); fig(ctx, w, h, g, { style: 'pencil', ink: '#26262f', boil: g }, {}) },
+  cel: ERAS[2].draw, limited: ERAS[3].draw, cutout: ERAS[4].draw, cgi: ERAS[6].draw, mixed: ERAS[7].draw,
+  silhouette: (ctx, w, h, f) => { const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#2d6f8f'); g.addColorStop(1, '#f2c56a'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#0b0c22'; ctx.fillRect(0, h * 0.84, w, h); const r = seeded('tree'); for (let i = 0; i < 2; i++) { const x = i ? w * 0.86 : w * 0.12; for (let k = 0; k < 9; k++) { ctx.lineWidth = 7 - k * 0.6; ctx.strokeStyle = '#0b0c22'; ctx.beginPath(); ctx.moveTo(x, h * 0.86); ctx.quadraticCurveTo(x + (r() - 0.5) * 60, h * 0.5, x + (r() - 0.5) * 190, h * (0.1 + r() * 0.35)); ctx.stroke() } } fig(ctx, w, h, Math.floor(f / 2) * 2, { style: 'shadow' }, {}) },
+  clay: (ctx, w, h, f) => { ctx.fillStyle = '#7ea37a'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#b98a5c'; ctx.fillRect(0, h * 0.82, w, h); const g = Math.floor(f / 2) * 2; fig(ctx, w, h, g, { style: 'cgi', pal: { glass: '#e8b56a', body: '#b5523a', wing: '#c96f4a', boot: '#5a3a2a', scarf: '#3f6f86', metal: '#8a5a3a' } }, { rot: Math.sin(g * 3) * 0.008 }); const r = seeded('fp' + g); ctx.strokeStyle = 'rgba(60,25,10,.28)'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(w / 2 + (r() - 0.5) * h * 0.24, h * (0.42 + r() * 0.3), 5 + r() * 6, 0, 2); ctx.stroke() } },
+  roto: (ctx, w, h, f) => { ctx.fillStyle = '#20222e'; ctx.fillRect(0, 0, w, h); ctx.save(); ctx.filter = 'blur(3px)'; fig(ctx, w, h, f, { style: 'cgi', alpha: 0.35 }, {}); ctx.restore(); fig(ctx, w, h, f, { style: 'pencil', ink: '#9ff0d8', boil: f * 1.3 }, {}) },
+  mocap: (ctx, w, h, f) => { ctx.fillStyle = '#0a0c1f'; ctx.fillRect(0, 0, w, h); const q = runPose(f / 16), s = 1.35 * h / 300, y = h * 0.84; const P = [[0, -84], [0, -56], [-11, -49], [11, -49], [0, -30], q.footL, q.footR, [(-11 - 20 * Math.sin(q.armL)), -30], [(11 + 20 * Math.sin(q.armR)), -30]].map(([a, c]) => [w / 2 + a * s, y + (c + q.y) * s]); ctx.strokeStyle = '#4a5bb0'; ctx.lineWidth = 2; for (const [a, c] of [[0, 1], [1, 2], [1, 3], [1, 4], [4, 5], [4, 6], [2, 7], [3, 8]]) { ctx.beginPath(); ctx.moveTo(...P[a]); ctx.lineTo(...P[c]); ctx.stroke() } ctx.fillStyle = '#fff'; for (const a of P) { ctx.beginPath(); ctx.arc(a[0], a[1], 5, 0, TAU); ctx.fill() } },
+  particles: (ctx, w, h, f) => { ctx.fillStyle = 'rgba(12,13,36,1)'; ctx.fillRect(0, 0, w, h); const r = seeded('p'); for (let i = 0; i < 260; i++) { const a = r() * TAU, k = r(), v = 0.4 + r(); const t = ((f / 96 * v + k) % 1); const R = t * h * 0.5; ctx.fillStyle = `hsla(${20 + t * 240},80%,70%,${1 - t})`; ctx.beginPath(); ctx.arc(w / 2 + Math.cos(a + t * 3) * R, h / 2 + Math.sin(a + t * 3) * R * 0.8, 1.5 + k * 3, 0, TAU); ctx.fill() } },
+  motion: (ctx, w, h, f) => { ctx.fillStyle = '#4a2f80'; ctx.fillRect(0, 0, w, h); const t = f / 96; for (let i = 0; i < 5; i++) { const k = 0.5 - 0.5 * Math.cos(TAU * (t + i * 0.08)); ctx.fillStyle = ['#e6bd6a', '#f2755c', '#f5eddc', '#9db4ff', '#26262f'][i]; ctx.fillRect(w * 0.14, h * (0.2 + i * 0.13), w * 0.72 * k, h * 0.08) } },
+  scratch: (ctx, w, h, f) => { ctx.fillStyle = '#0c0c0f'; ctx.fillRect(0, 0, w, h); const r = seeded('s' + (f >> 1)); for (let i = 0; i < 14; i++) { ctx.strokeStyle = ['#f5eddc', '#f2755c', '#e6bd6a', '#6fd0d8'][i % 4]; ctx.lineWidth = 1 + r() * 4; ctx.beginPath(); let x = w * (i / 14), y = 0; ctx.moveTo(x, y); while (y < h) { x += (r() - 0.5) * 30; y += 16 + r() * 22; ctx.lineTo(x, y) } ctx.stroke() } }
+}
+
+/** Phenakistiscope disc for the museum. */
+export function drawDisc(ctx, w, h, f, { slit = true, speed = 1 } = {}) {
+  ctx.fillStyle = '#1a1c4c'; ctx.fillRect(0, 0, w, h)
+  const N = 12, R = Math.min(w, h) * 0.46
+  const rot = slit ? 0 : f * 0.11 * speed
+  const shift = slit ? Math.floor(f * speed / 2) : 0
+  ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(rot)
+  ctx.fillStyle = '#f5eddc'; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill()
+  ctx.strokeStyle = '#4a2f80'; ctx.lineWidth = R * 0.02; ctx.beginPath(); ctx.arc(0, 0, R * 0.3, 0, TAU); ctx.stroke()
+  for (let i = 0; i < N; i++) {
+    ctx.save(); ctx.rotate(i / N * TAU)
+    ctx.fillStyle = '#1a1c4c'; ctx.fillRect(-R * 0.012, -R, R * 0.024, R * 0.1)
+    const q = runPose((i + shift) / N), s = R * 0.0036
+    drawMig(ctx, { ...q, x: 0, y: -R * 0.42 + q.y * s, s }, { glow: false })
+    ctx.restore()
+  }
+  ctx.fillStyle = '#e6bd6a'; ctx.beginPath(); ctx.arc(0, 0, R * 0.05, 0, TAU); ctx.fill()
+  ctx.restore()
+}
